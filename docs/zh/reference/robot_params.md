@@ -49,13 +49,13 @@ curl -X POST \
   http://192.168.25.25:8090/robot-params
 ```
 
-## 获取默认参数
+## 获取默认参数 {#get-default-params}
 
 ```bash
 curl http://192.168.25.25:8090/robot-params/default # 自 2.7.6 版本起可用。
 ```
 
-## 机器人轮廓 (Robot Footprint)
+## 机器人轮廓 (Robot Footprint) {#robot-footprint}
 
 `/robot/footprint` 参数应准确代表机器人的俯视轮廓。
 此轮廓用于碰撞检测，必须正确配置以确保安全运行。
@@ -68,4 +68,4 @@ curl http://192.168.25.25:8090/robot-params/default # 自 2.7.6 版本起可用�
 
 ![](../../reference/footprint.png)
 
-从 2.7.0 版本起，您可以使用 [Robot Model Topic (机器人模型话题)](../reference/websocket.md#robot-model) 监控轮廓的实时变化。例如，当挂载货架时，轮廓会自动更新为机器人和货架的合并凸包。
+从 2.7.0 版本起，您可以使用 [Robot Model Topic (机器人模型话题)](./websocket-navigation.md#robot-model) 监控轮廓的实时变化。例如，当挂载货架时，轮廓会自动更新为机器人和货架的合并凸包。

@@ -10,6 +10,17 @@
 
 本文档列出了已弃用的 API，并提供了迁移到其替代品的指南。
 
+## 2.15.0
+
+### 弃用通过内联地图数据设置当前地图的 `POST /chassis/current-map`
+
+通过请求体中的 Base64 编码 `carto_map` 和 `occupancy_grid` 字段设置当前地图的方式自 2.7.0 版本起可用，现自 2.15.0 起弃用且已不可用：地图必须以 `.pbstream` 文件的形式存在于设备上，否则请求会失败并返回 `Failed to load carto_map. pbstream file not found.`。
+
+替代方案：
+
+- 使用 `map_id` 或 `map_uid` 调用 `POST /chassis/current-map`，参见[设置当前地图](../reference/current_map_and_pose.md#set-current-map)
+- 使用 `data_url` 指向本地文件调用 `POST /chassis/current-map`，参见[通过加载本地文件设置当前地图](../reference/current_map_and_pose.md#set-current-map-by-loading-local-files)
+
 ## 2.14.0
 
 ### 移除 `/mappings/:id/download`
@@ -48,9 +59,9 @@ $ wscat -c ws://192.168.25.25:8090/ws/v2/topics
 
 替代方案：
 
-- `POST /services/wheel_control/set_control_mode` [设置控制模式](../reference/services.md#set-control-mode)
-- `POST /services/wheel_control/set_emergency_stop_pressed` [设置急停](../reference/services.md#setclear-emergency-stop)
-- `POST /services/wheel_control/clear_errors` [清除车轮错误](../reference/services.md#clear-wheel-errors)
+- `POST /services/wheel_control/set_control_mode` [设置控制模式](../reference/services-motion.md#set-control-mode)
+- `POST /services/wheel_control/set_emergency_stop_pressed` [设置急停](../reference/services-motion.md#set-or-clear-emergency-stop)
+- `POST /services/wheel_control/clear_errors` [清除车轮错误](../reference/services-motion.md#clear-wheel-errors)
 
 ### 弃用 WebSocket 主题：`/chassis_state`
 
@@ -73,7 +84,7 @@ $ wscat -c ws://192.168.25.25:8090/ws/topics
 
 替代方案：
 
-- `/wheel_state`，详见 [车轮状态](../reference/websocket.md#wheel-state)。
+- `/wheel_state`，详见 [车轮状态](../reference/websocket-chassis.md#wheel-state)。
 
 ## 1.8.0
 
@@ -83,6 +94,6 @@ $ wscat -c ws://192.168.25.25:8090/ws/topics
 
 替代方案：
 
-- `POST /services/imu/recalibrate` [IMU 校准](../reference/services.md#recalibrate-imu)
-- `POST /services/restart_service` [重启服务](../reference/services.md#restart-service)
-- `POST /services/baseboard/shutdown` [重启/关机](../reference/services.md#shutdownreboot-device)
+- `POST /services/imu/recalibrate` [IMU 校准](../reference/services-calibration.md#recalibrate-imu)
+- `POST /services/restart_service` [重启服务](../reference/services-system.md#restart-services)
+- `POST /services/baseboard/shutdown` [重启/关机](../reference/services-system.md#shutdown-or-reboot-the-device)
